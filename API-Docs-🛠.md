@@ -7,7 +7,8 @@ curl -X POST \
   -H 'x-requested-with: XMLHttpRequest' \
   -F email=admin@admin.com \
   -F name=Administrator \
-  -F password=admin@admin.com
+  -F password=admin@admin.com \
+
 ```
 
 returns 
@@ -81,27 +82,37 @@ if you do:
 
 ```
 curl -X GET \
-  http://127.0.0.1:8000/api/road-damage/12 \
+  http://127.0.0.1:8000/api/road-damage/42 \
   -H 'authorization: Bearer eyJ0eXAiOiJKV1QiLCJh....' 
 ```
 
 ```
 {
   "data": {
-    "id": 12,
-    "user_id": 1008,
+    "id": 42,
+    "user_id": 4,
     "latitude": 42.344605,
     "longitude": -83.282709,
-    "image": "http://localhost/storage/roaddamage/m6nn2zgMO9uCYhjVWKssDbk6TbBvg4wYScHQDcuP.jpeg",
+    "image": "http://localhost/storage/roaddamage/bQvjrb2e41cYupachvUsx5anue5S5O3dYGIHfDAe.png",
     "created_at": {
-      "date": "2018-09-16 20:08:17.000000",
+      "date": "2018-09-28 04:37:37.000000",
       "timezone_type": 3,
       "timezone": "UTC"
     },
     "updated_at": {
-      "date": "2018-09-16 20:08:17.000000",
+      "date": "2018-09-28 04:37:37.000000",
       "timezone_type": 3,
       "timezone": "UTC"
+    },
+    "organization": {
+      "id": 1,
+      "name": "Defautlt Organization",
+      "address": "123 Woodward Ave",
+      "city": "Detroit",
+      "state": "Michigan",
+      "zip": 48202,
+      "created_at": null,
+      "updated_at": null
     }
   }
 }
@@ -124,21 +135,32 @@ returns
 ```
 {
   "data": {
-    "id": 41,
-    "user_id": 1,
-    "latitude": "42.344605",
-    "longitude": "-83.282709",
-    "image": "http://localhost/storage/roaddamage/KJudYUp5aNndDEDTpkcXZUODTdSIKylENBCEiRSR.png",
+    "id": 46,
+    "user_id": 4,
+    "latitude": "44.344605",
+    "longitude": "-82.282709",
+    "image": "http://localhost/storage/roaddamage/36EgOZQxt5WXQBpROhf0Z0yxDEQEHvFSj0LTaLdP.png",
     "created_at": {
-      "date": "2018-09-23 17:01:55.000000",
+      "date": "2018-09-28 04:45:09.000000",
       "timezone_type": 3,
       "timezone": "UTC"
     },
     "updated_at": {
-      "date": "2018-09-23 17:01:55.000000",
+      "date": "2018-09-28 04:45:09.000000",
       "timezone_type": 3,
       "timezone": "UTC"
+    },
+    "organization": {
+      "id": 1,
+      "name": "Defautlt Organization",
+      "address": "123 Woodward Ave",
+      "city": "Detroit",
+      "state": "Michigan",
+      "zip": 48202,
+      "created_at": null,
+      "updated_at": null
     }
   }
 }
+
 ````
