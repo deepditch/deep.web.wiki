@@ -202,3 +202,531 @@ Invalidate the JWT for the current user
 }
 ```
 -----
+## Get Current User
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get Users in Organization
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Invite a User to Organization
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get Pending User Invitations
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Revoke a User Invitation
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Remove a User From and Organization
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get List of Road Damage Instances
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get Verified Damage Images
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get a Specific Road Damage Instance
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Report Road Damage
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Generate an API Token
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Expire an API Token
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Verify a Road Damage Report
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Set Status on Road Damage Report
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Upload a New Machine Learning Model
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+## Get Latest Machine Learning Model
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
