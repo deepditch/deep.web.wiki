@@ -17,7 +17,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -49,7 +50,8 @@ A user can login
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 "user": {
@@ -108,7 +110,8 @@ Register a user to use the application
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
   "user": {
@@ -188,7 +191,8 @@ Invalidate the JWT for the current user
 `Authorization:` `Bearer eyJ0eXAiO...`
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
   "message": "Successfully logged out"
@@ -221,7 +225,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -254,7 +259,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -287,7 +293,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -320,7 +327,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -353,7 +361,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -386,7 +395,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -419,7 +429,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -452,7 +463,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -485,7 +497,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -518,7 +531,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -551,7 +565,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -584,7 +599,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -617,7 +633,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -650,7 +667,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -683,7 +701,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
@@ -716,7 +735,8 @@ description
 ```
 
 ### Response
-`Content-Type:` `application/json`
+`Content-Type:` `application/json` \
+`status:` `201`
 ```
 {
 
