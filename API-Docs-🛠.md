@@ -514,35 +514,52 @@ description
 -----
 ## Report Road Damage
 
-description
+The mobile application uploads damage reports
 
-`GET` `/api/` 
+`POST` `/api/road-damage/new` 
 
 **Controller**: name \
 **Authorization**: General User
 
 ### Input
-`Content-Type:` `application/json` \
+`Content-Type:` `multipart/form-data;` \
 `Authorization:` `Bearer eyJ0eXAiO...`
+#### Image Part
+`Content-Disposition:` `form-data;` \
+`name="image";` \
+`filename="name.jpg"` \
+`Content-Type:` `image/jpeg`
+```
+rawimagedata….
+```
+#### Data Part
+`Content-Disposition:` `form-data;` \
+`name="data"`
+`Content-Type:` `application/json`
 ```
 {
-
+  location: { 
+    latitude: 43.7586, 
+    longitude: 37.2246 
+  },
+  direction: "NE", // One of <"N", "NE", "E", "SE", "S", "SW", "W", "NW">
+  damages: [
+    {
+      "type": "D01", 
+      "confidence": .7 // Value bounded on [0-1]
+    },
+    ...
+  ]
 }
 ```
-
 ### Response
 `Content-Type:` `application/json` \
 `status:` `201`
-```
-{
-
-}
-```
 ### Error Response
-#### description
+#### User is not logged in
 ```
 {
-
+  "error": "Unauthenticated."
 }
 ```
 -----
