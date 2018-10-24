@@ -1371,7 +1371,7 @@ status: 200
 **Error Response(s)**
 
 ## Get Latest Machine Learning Model
-- **Description:** Get the latest machine learning model (.mlmodel file). Filename changes indicate model updates. 
+- **Description:** Get the latest machine learning model (.mlmodel file). 
 - **Verb:** `GET` 
 - **Endpoint:** `/api/machine-learning/latest-model`
 - **Controller**: `MachineLearningController`
@@ -1397,6 +1397,7 @@ status: 200
   url: "http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel"
 }
 ```
+If the model file's name has changed since the previous request, this indicates that the model has been updated. Clients should store the model for reuse rather than repeatedly downloading the same model. 
 
 **Error Response(s)**
 
