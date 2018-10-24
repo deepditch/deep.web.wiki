@@ -116,9 +116,11 @@ status: 200
 - **Verb:** `POST` 
 - **Endpoint:** `/api/register` 
 - **Controller**: `AuthController`
+
 **Request Header:**
 
 `Content-Type: application/json`
+
 **Request Input:**
 
 ```
@@ -129,6 +131,7 @@ status: 200
   "organization": "organizationName"
 }
 ```
+
 **Request Response:**
 
 ```
@@ -163,6 +166,7 @@ status: 200
   }
 }
 ```
+
 **Error Response(s):**
 
 - Email has already been registered
