@@ -1,3 +1,4 @@
+
 # Introduction
 
 This documentation is for outlining the API endpoints that may be called on an active deep.ditch web application instance.
@@ -159,16 +160,8 @@ status: 200
     "name": "Docs",
     "email": "docs@deep.ditch",
     "role": "user",
-    "created_at": {
-      "date": "2018-10-20 17:50:37.000000",
-      "timezone_type": 3,
-      "timezone": "UTC"
-    },
-    "updated_at": {
-      "date": "2018-10-20 17:50:37.000000",
-      "timezone_type": 3,
-      "timezone": "UTC"
-    },
+    "created_at": { ... },
+    "updated_at": { ... },
     "organization": {
       "id": 1,
       "name": "Organization Name",
@@ -176,8 +169,8 @@ status: 200
       "city": "Detroit",
       "state": "Michigan",
       "zip": 48202,
-      "created_at": null,
-      "updated_at": null
+      "created_at": { ... },
+      "updated_at": { ... }
     }
   },
   "access_token": "eyJ0eX..."
@@ -227,16 +220,8 @@ status: 200
     "name": "Docs",
     "email": "docs@deep.ditch",
     "role": "user",
-    "created_at": {
-      "date": "2018-10-20 17:50:37.000000",
-      "timezone_type": 3,
-      "timezone": "UTC"
-    },
-    "updated_at": {
-      "date": "2018-10-20 17:50:37.000000",
-      "timezone_type": 3,
-      "timezone": "UTC"
-    },
+    "created_at": { ... },
+    "updated_at": { ... },
     "organization": {
       "id": 1,
       "name": "Default Organization",
@@ -244,8 +229,8 @@ status: 200
       "city": "Detroit",
       "state": "Michigan",
       "zip": 48202,
-      "created_at": null,
-      "updated_at": null
+      "created_at": { ... },
+      "updated_at": { ... }
     }
   }
 }
@@ -316,7 +301,10 @@ Authorization: Bearer eyJ0eXAiO...
 
 **Request Input** 
 
-None
+```
+{
+}
+```
 
 **Request Output**
 
@@ -349,67 +337,158 @@ status: 401
 
 **Request Header:**
 
-**Authorization**: General User
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-### Input
-`Content-Type:` `application/json` 
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
+**Response Output**
 
+```
+Content-Type: application/json
+status: 200
+{
 }
 ```
-### Error Response
-#### description
-```
-{
 
+**Error Response(s)**
+- No token provided or expired token provided
+```
+Content-Type: application/json 
+status: 401
+{
+  "error": "Unauthenticated."
 }
 ```
------
+
 ## Get Users in Organization
+- **Description:** Get the users in the organization associated with the user in the token specified in the request header
+- **Verb:** `GET` 
+- **Endpoint:** `/api/user` 
+- **Controller**: `UserController`
+- **Minimum Role**: Organization Administrator
 
-description
+**Request Header:**
 
-`GET` `/api/` 
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
+  email: string, optional, email to filter output by
+  name: string, optional, name to filter output by,
+  role: string, optional, role to filter output by (user, admin, ml-trainer)
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
+**Response Output**
 
+```
+Content-Type: application/json
+status: 200
+{
+  "users": [
+    {
+      "id": 4,
+      "name": "Administrator",
+      "email": "admin@admin.com",
+      "role": "admin",
+      "created_at": {
+        "date": "2018-09-28 00:15:27.000000",
+        "timezone_type": 3,
+        "timezone": "UTC"
+      },
+      "updated_at": {
+        "date": "2018-09-28 00:15:27.000000",
+        "timezone_type": 3,
+        "timezone": "UTC"
+      },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": {
+          "date": "2018-09-28 00:15:27.000000",
+          "timezone_type": 3,
+          "timezone": "UTC"
+        },
+        "updated_at": {
+          "date": "2018-09-28 00:15:27.000000",
+          "timezone_type": 3,
+          "timezone": "UTC"
+        }
+      }
+    },
+      ...
+    },
+     {
+      "id": 12,
+      "name": "Docs",
+      "email": "docs@deep.ditch",
+      "role": "admin",
+      "created_at": {
+        "date": "2018-10-20 17:50:37.000000",
+        "timezone_type": 3,
+        "timezone": "UTC"
+      },
+      "updated_at": {
+        "date": "2018-10-20 17:50:37.000000",
+        "timezone_type": 3,
+        "timezone": "UTC"
+      },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": {
+          "date": "2018-09-28 00:15:27.000000",
+          "timezone_type": 3,
+          "timezone": "UTC"
+        },
+        "updated_at": {
+          "date": "2018-09-28 00:15:27.000000",
+          "timezone_type": 3,
+          "timezone": "UTC"
+        }
+      }
+    }
+  ]
 }
 ```
-### Error Response
-#### description
-```
-{
 
+**Error Response(s)**
+- No results found
+```
+Content-Type: application/json 
+status: 422
+{
+  "error": "No users found."
 }
 ```
------
+- No token provided or expired token provided
+```
+Content-Type: application/json 
+status: 401
+{
+  "error": "Unauthenticated."
+}
+```
+
 ## Invite a User to Organization
 
 description
