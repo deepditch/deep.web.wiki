@@ -107,7 +107,7 @@ status: 401
   - [Logout](#logout)
   - [Get Current User](#get-current-user)
 ### User Management
-  - [Get Current Users](#get-current-users)
+  - [Get Users in Organization](#get-users-in-organization)
   - [Get Pending Invitations](#get-pending-invitations)
   - [Invite a User](#invite-a-user)
   - [Revoke Invitation](#revoke-invitation)
@@ -619,297 +619,592 @@ status: 422
     ]
   }
 }
+```
 
+## Revoke Invitation
+- **Description:** Revoke an email invitation by ID
+- **Verb:** `POST` 
+- **Endpoint:** `/api/user/invite/revoke` 
+- **Controller**: `UserController`
+- **Minimum Role**: Organization Administrator
 
-## Revoke a User Invitation
+**Request Header:**
 
-description
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
+  invite_id: integer, required, ID of invitation to revoke
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response Output**
+The updated list of invitations with the invite_id specified  removed
 ```
+Content-Type: application/json
+status: 200
 {
-
-}
-```
-### Error Response
-#### description
-```
-{
-
-}
-```
------
-## Remove a User From and Organization
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
+  "pending_invitations": [
+    {
+      "id": 9,
+      "email": "me@hassanb.com",
+      "created_at": { ... },
+      "updated_at": { ... },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      }
+    },
+    {
+	   ...
+    },
+  ]
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Error Response(s)**
+- Invitation doesn't exist
 ```
+Content-Type: application/json 
+status: 404
 {
-
+  "message": "Invitation does not exist.",
 }
+
 ```
-### Error Response
-#### description
+- Invalid ID (wrong type, i.e. string given)
 ```
+Content-Type: application/json 
+status: 422
 {
-
-}
-```
------
-## Get List of Road Damage Instances
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
+  "message": "The given data was invalid.",
+  "errors": {
+    "invite_id": [
+      "The provided invite ID must be an integer."
+    ]
+  }
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+## Get List of Road Damages
+- **Description:** Get a list of road damage instances with the specified filters. The endpoint returns damages that match all criteria. 
+ **Verb:** `GET` 
+- **Endpoint:** `/api/road-damage` 
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
+
+**Request Header:**
+
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
 ```
 {
-
+  filters: {
+    roadname: (string, optional),
+    label: (string, optional),
+    verified: (bool, optional),
+    falsePositive: (bool, optional),
+  }
 }
 ```
-### Error Response
-#### description
+
+**Response Output**
 ```
+Content-Type: application/json
+status: 200
+
 {
+  "roaddamage": [
+    {
+      "id": 1,
+      "user_id": 4,
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      },
+      "position": {
+        "latitude": 42.357233,
+        "longitude": -83.066589,
+        "direction": "N",
+        "street_name": "Anthony Wayne (Northbound)"
+      },
+      "type": "D00",
+      "verified": true,
+      "label": "wont-fix",
+      "false_positive": false,
+      "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+      "reports": [
+          {
+            "id": 2,
+            "user_id": 3,
+            "damage_id": 1,
+            "type": "D00",
+            "verified": "true",
+            "confidence": 0.670134,
+            "latitude": 42.357231,
+            "longitude": -83.066519,
+            "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+            "created_at": { ... },
+            "updated_at": { ... },
+          },
+          ...
+      ],
+      "created_at": { ... },
+      "updated_at": { ... },
+    },
+    ...
+  ]
+}    
+```
 
+**Error Response(s)**
+-  No road damages found 
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "No road damage instances found.",
 }
 ```
------
 ## Get Verified Damage Images
+- **Description:** Returns damage images that have been verified after a specified date. A damage image is verified if its associated report has been marked verified by a user.
+ **Verb:** `GET` 
+- **Endpoint:** `/api/road-damage/verified` 
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: Model Training Application
 
-description
+**Request Header:**
 
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
 ```
-{
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
+**Request Input**
+```
+{ 
+  after: (required, unix integer timestamp)
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response Output**
 ```
-{
+Content-Type: application/json
+status: 200
 
+{
+  images: [
+    {
+      "url": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+      "created_at": {
+        "date": "2018-10-01 01:32:00.000000",
+        "timezone_type": 3,
+        "timezone": "UTC"
+      },
+    },
+    ...
+  ]
+}  
+```
+
+**Error Response(s)**
+-  No images after given date found 
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "No images found.",
 }
 ```
-### Error Response
-#### description
+-  Invalid timestamp 
 ```
+Content-Type: application/json 
+status: 422
 {
-
-}
-```
------
-## Get a Specific Road Damage Instance
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
+  "message": "The given data was invalid.",
+  "errors": {
+    "after": [
+      "The provided timestamp is invalid."
+    ]
+  }
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
+## Get A Specific Road Damage
+- **Description:** Returns a road damage given by ID in the URL
+ **Verb:** `GET` 
+- **Endpoint:** `/api/road-damage/{id} (required, integer)` 
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
 
+**Request Header:**
+
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
+In the URL, see Endpoint above.
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  "id": 1,
+  "user_id": 4,
+  "organization": { ... },
+  "position": {
+    "latitude": 42.357233,
+    "longitude": -83.066589,
+    "direction": "N",
+    "street_name": "Anthony Wayne (Northbound)"
+  },
+  "type": "D00",
+  "verified": true,
+  "label": "wont-fix",
+  "false_positive": false,
+  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+  "reports": {
+    "reports": [
+      {
+        "id": 2,
+        "user_id": 3,
+        "damage_id": 1,
+        "type": "D00",
+        "verified": "true",
+        "confidence": 0.670134,
+        "latitude": 42.357231,
+        "longitude": -83.066519,
+        "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+        "created_at": { ... },
+        "updated_at": { ... },
+      },
+      ...
+    ]
+  },
+  "created_at": { ... },
+  "updated_at": { ... }
 }
 ```
-### Error Response
-#### description
-```
-{
 
+**Error Response(s)**
+-  Road damage with provided ID does not exist 
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "Road damage with provided ID does not exist",
 }
 ```
------
+
 ## Report Road Damage
+- **Description:** The mobile application uploads damage reports
+ **Verb:** `POST` 
+- **Endpoint:** `/api/road-damage/new`
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
 
-The mobile application uploads damage reports
+**Request Header:**
 
-`POST` `/api/road-damage/new` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `multipart/form-data;` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-#### Image Part
-`Content-Disposition:` `form-data;` \
-`name="image";` \
-`filename="name.jpg"` \
-`Content-Type:` `image/jpeg`
 ```
-rawimagedata….
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
 ```
-#### Data Part
-`Content-Disposition:` `form-data;` \
-`name="data"`
-`Content-Type:` `application/json`
+
+**Request Input**
+NOTE: unlike all other endpoints, this expects  image data and thus form-data must be passed:
 ```
+Content-Type: multipart/form-data;
+--MultipartBoundry
+Content-Disposition: form-data; name="image"; filename="name.jpg"
+Content-Type: image/jpeg
+*rawimagedata*
+--MultipartBoundry
+Content-Disposition: form-data;
+Content-Type: application/json
+
 {
   location: { 
-    latitude: 43.7586, 
-    longitude: 37.2246 
+    latitude: 43.7586, (required, double) 
+    longitude: 37.2246  (required, double)
   },
-  direction: "NE", // One of <"N", "NE", "E", "SE", "S", "SW", "W", "NW">
+  direction: "NE", (required, string, One of <"N", "NE", "E", "SE", "S", "SW", "W", "NW">)
   damages: [
     {
-      "type": "D01", 
-      "confidence": .7 // Value bounded on [0-1]
+      "type": "D01", (required, string, one of <'D00','D01','D10','D11','D20','D40','D43','D44'>)
+      "confidence": .7 (required, float[0-1])
     },
     ...
   ]
 }
 ```
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-### Error Response
-#### User is not logged in
+
+**Response Output**
 ```
+Content-Type: application/json
+status: 200
 {
-  "error": "Unauthenticated."
+  "id": 1,
+  "user_id": 4,
+  "organization": { ... },
+  "position": {
+    "latitude": 43.7586,
+    "longitude": 37.2246,
+    "direction": "NE",
+    "street_name": "Anthony Wayne (Northbound)"
+  },
+  "type": "D01",
+  "verified": false,
+  "label": "wont-fix",
+  "false_positive": false,
+  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+  "reports": {
+    "reports": [
+      {
+        "id": 2,
+        "user_id": 3,
+        "damage_id": 1,
+        "type": "D01",
+        "verified": "true",
+        "confidence": 0.7,
+        "latitude": 43.7586,
+        "longitude": 37.2246,
+        "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+        "created_at": { ... },
+        "updated_at": { ... },
+      },
+      ...
+    ]
+  },
+  "created_at": { ... },
+  "updated_at": { ... }
 }
 ```
------
+
+**Error Response(s)**
+-  Invalid latitude or longitude 
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "latitude": [
+      "The provided latitude value is invalid."
+    ]
+  }
+}
+```
+- Invalid direction
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "direction": [
+      "The provided direction is invalid."
+    ]
+  }
+}
+```
+- Invalid type
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "type": [
+      "The provided type is invalid."
+    ]
+  }
+}
+```
+- Invalid image data
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "image": [
+      "The provided image data is invalid."
+    ]
+  }
+}
+```
+- Invalid confidence (not between 0-1)
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "confidence": [
+      "The provided confidence value is invalid."
+    ]
+  }
+}
+```
+
 ## Generate an API Token
+- **Description:** An organization’s administrator will be able to generate unique and persistent API tokens. These tokens will be required for external software clients to access the API.
+ **Verb:** `POST` 
+- **Endpoint:** `/api/token/new`
+- **Controller**: `ApiTokenController`
+- **Minimum Role**: Organization Administrator
 
-description
+**Request Header:**
 
-`GET` `/api/` 
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
+  name: (required, string, min 3 characters max 255 characters)
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response Output**
 ```
+Content-Type: application/json
+status: 200
 {
-
+  token: eyJ0eXAiO...
 }
 ```
-### Error Response
-#### description
-```
-{
 
+**Error Response(s)**
+-  Invalid name
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "name": [
+      "The provided name is invalid."
+    ]
+  }
 }
 ```
------
 ## Expire an API Token
+- **Description:** An organization’s administrator can expire an existing API token. Once expired, the API token can no longer be used to access the API.
+- **Verb:** `POST` 
+- **Endpoint:** `/api/token/expire`
+- **Controller**: `ApiTokenController`
+- **Minimum Role**: Organization Administrator
 
-description
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
+  token_id: (required, integer)
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response Output**
 ```
+Content-Type: application/json
+status: 200
 {
-
+  success: true
 }
 ```
-### Error Response
-#### description
-```
-{
 
+**Error Response(s)**
+
+- Invalid ID (wrong type, i.e. string given)
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "token_id": [
+      "The provided token ID must be an integer."
+    ]
+  }
 }
 ```
------
+## Get API Tokens
+- **Description:** Get the list of API token IDs and names. The token itself is not provided. 
+- **Verb:** `POST` 
+- **Endpoint:** `/api/token`
+- **Controller**: `ApiTokenController`
+- **Minimum Role**: Organization Administrator
+
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
+```
+{
+}
+```
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  "invites": [
+    {
+      "id": 1,
+      "name": "MDOT Load Balancer"
+    },
+    {
+      ...
+    },
+  ]
+}
+```
+
+**Error Response(s)**
+
+- No API tokens
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "No API tokens found"
+}
+
+```
 ## Verify a Road Damage Report
 
 description
