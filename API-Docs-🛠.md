@@ -1,36 +1,49 @@
-## Template
+# Introduction
 
-description
+This documentation is for outlining the API endpoints that may be called on an active deep.ditch web application instance.
 
-`GET` `/api/` 
+## Notes
 
-**Controller**: name \
-**Authorization**: General User
+### JSON Input
+The application expects JSON input and thus the following header must be set:
 
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
 ```
-{
-
-}
+  -H 'Accept: application/json'
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
+### Authorization header
+For protected routes, you must specify your API Token (a JWT which can be generated from within the deep.ditch web application) in the header of your request:
 
-}
 ```
-### Error Response
-#### description
+  -H 'Authorization: Bearer eyJ0eX(...).eyJpc3M(...).9ZVcDHGyF(...)' 
 ```
-{
 
-}
-```
+## Table of Contents
+### Authorization
+  - [Login](#login)
+  - [Register](#register)
+  - [Logout](#logout)
+  - [Get Current User](#get-current-user)
+### User Management
+  - [Get Current Users](#get-current-users)
+  - [Get Pending Invitations](#get-pending-invitations)
+  - [Invite a User](#invite-a-user)
+  - [Revoke Invitation](#revoke-invitation)
+  - [Remove a User](#remove-a-user)
+### Road Damage
+  - [Get List of Road Damages](#get-list-of-road-damages)
+  - [Get Verified Damage Images](#get-verified-damage-images)
+  - [Get A Road Damage](#get-a-road-damage)
+  - [Report a Road Damage](#report-a-road-damage)
+  - [Verify a Road Damage Report](#verify-a-road-damage-report)
+  - [Set Status on a Road Damage Report](#set-status-on-a-road-damage-report)
+### API Keys
+  - [Generate an API Token](#generate-an-api-token)
+  - [Expire an API Token](#expire-an-api-token)
+### Machine Learning Models
+  - [Upload a Machine Learning Model](#upload-a-machine-learning-model)
+  - [Get Latest Machine Learning Model](#get-latest-machine-learning-model)
+
 -----
 ## Login
 
@@ -734,6 +747,42 @@ description
 ```
 -----
 ## Get Latest Machine Learning Model
+
+description
+
+`GET` `/api/` 
+
+**Controller**: name \
+**Authorization**: General User
+
+### Input
+`Content-Type:` `application/json` \
+`Authorization:` `Bearer eyJ0eXAiO...`
+```
+{
+
+}
+```
+
+### Response
+`Content-Type:` `application/json` \
+`status:` `201`
+```
+{
+
+}
+```
+### Error Response
+#### description
+```
+{
+
+}
+```
+-----
+
+
+## Template
 
 description
 
