@@ -117,8 +117,10 @@ status: 200
 - **Endpoint:** `/api/register` 
 - **Controller**: `AuthController`
 **Request Header:**
+
 `Content-Type: application/json`
 **Request Input:**
+
 ```
 {
   "name": "userName",
@@ -128,6 +130,7 @@ status: 200
 }
 ```
 **Request Response:**
+
 ```
 Content-Type: application/json \
 status: 200
@@ -160,7 +163,8 @@ status: 200
   }
 }
 ```
-**Error Response(s)**
+**Error Response(s):**
+
 - Email has already been registered
 ```
 {
