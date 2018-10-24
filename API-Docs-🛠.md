@@ -45,27 +45,26 @@ For protected routes, you must specify your API Token (a JWT which can be genera
   - [Get Latest Machine Learning Model](#get-latest-machine-learning-model)
 
 -----
-## Login
+# Authorization
 
-A user can login
-
-`POST` `/api/login` 
-
-**Controller**: name
-
-### Input
-`Content-Type:` `application/json`
+### Login
+- **Description:** A user can login 
+- **Verb:** `POST` 
+- **Endpoint:** `/api/login` 
+- **Controller**: `AuthController`
+- **Request Header:**
+`Content-Type: application/json`
+- **Request Input:**
 ```
 {
   "email": "name@place.com",
   "password": "tencharacterpassword"
 }
 ```
-
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response**
 ```
+Content-Type: application/json
+status: 200
 {
 "user": {
     "id": 12,
@@ -96,23 +95,24 @@ A user can login
   "access_token": "eyJ0eX..."
 }
 ```
-### Error Response
-#### Incorrect credentials
+**Error Response(s)**
+- Incorrect credentials
 ```
 {
  "error": "Invalid email or password!"
 }
 ```
------
-## Register 
 
-Register a user to use the application
+***
 
-`POST` `/api/register` 
-
-
-### Input
-`Content-Type:` `application/json`
+## Register
+- **Description:** Register a user to use the application 
+- **Verb:** `POST` 
+- **Endpoint:** `/api/register` 
+- **Controller**: `AuthController`
+- **Request Header:**
+`Content-Type: application/json`
+**Request Input:**
 ```
 {
   "name": "userName",
@@ -121,11 +121,10 @@ Register a user to use the application
   "organization": "organizationName"
 }
 ```
-
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Request Response:**
 ```
+Content-Type: application/json \
+status: 200
 {
   "user": {
     "id": 12,
@@ -155,8 +154,8 @@ Register a user to use the application
   }
 }
 ```
-### Error Response
-#### Email has already been registered
+**Error Response(s)**
+- Email has already been registered
 ```
 {
   "message": "The given data was invalid.",
@@ -167,7 +166,7 @@ Register a user to use the application
   }
 }
 ```
-#### Email is invalid
+- Email is invalid
 ```
 {
   "message": "The given data was invalid.",
@@ -178,7 +177,7 @@ Register a user to use the application
   }
 }
 ```
-#### Password is of insufficient length
+- Password is of insufficient length
 ```
 {
   "message": "The given data was invalid.",
@@ -189,6 +188,7 @@ Register a user to use the application
   }
 }
 ```
+
 -----
 ## Logout
 
@@ -815,4 +815,3 @@ description
 
 }
 ```
------
