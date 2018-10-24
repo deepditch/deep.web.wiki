@@ -116,7 +116,7 @@ status: 401
   - [Get List of Road Damages](#get-list-of-road-damages)
   - [Get Verified Damage Images](#get-verified-damage-images)
   - [Get A Road Damage](#get-a-road-damage)
-  - [Report a Road Damage](#report-a-road-damage)
+  - [Report Road Damage](#report-road-damage)
   - [Verify a Road Damage Report](#verify-a-road-damage-report)
   - [Set Status on a Road Damage Report](#set-status-on-a-road-damage-report)
 ### API Keys
@@ -923,7 +923,7 @@ status: 404
 
 ## Report Road Damage
 - **Description:** The mobile application uploads damage reports
- **Verb:** `POST` 
+- **Verb:** `POST` 
 - **Endpoint:** `/api/road-damage/new`
 - **Controller**: `RoadDamageController`
 - **Minimum Role**: General User
