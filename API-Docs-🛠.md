@@ -80,7 +80,7 @@ In this document, we will specify what input types are being expected and what i
 
 The JSON output of a successful request as well as the HTTP status code that you should expect:
 ```
-Content-Type: application/json \
+Content-Type: application/json
 status: 200
 {
   "message": "Successfully logged out"
@@ -90,8 +90,8 @@ status: 200
 **Error Response(s)**
 - Description of possible response
 ```
-Content-Type: application/json \
-status: 403
+Content-Type: application/json
+status: 401
 {
   "error": "Unauthenticated."
 }
@@ -134,6 +134,7 @@ status: 403
 - **Verb:** `POST` 
 - **Endpoint:** `/api/login`
 - **Controller**: `AuthController`
+- **Minimum Role**: None
 
 **Request Header:**
 
@@ -143,8 +144,8 @@ status: 403
 
 ```
 {
-  "email": "name@place.com",
-  "password": "tencharacterpassword"
+  "email": string, required
+  "password": string, required, minimum 10 characters
 }
 ```
 **Request Response:**
@@ -186,6 +187,8 @@ status: 200
 
 - Incorrect credentials
 ```
+Content-Type: application/json 
+status: 422
 {
  "error": "Invalid email or password!"
 }
@@ -196,6 +199,7 @@ status: 200
 - **Verb:** `POST` 
 - **Endpoint:** `/api/register` 
 - **Controller**: `AuthController`
+- **Minimum Role**: None
 
 **Request Header:**
 
@@ -215,7 +219,7 @@ status: 200
 **Request Response:**
 
 ```
-Content-Type: application/json \
+Content-Type: application/json
 status: 200
 {
   "user": {
@@ -251,6 +255,8 @@ status: 200
 
 - Email has already been registered
 ```
+Content-Type: application/json 
+status: 422
 {
   "message": "The given data was invalid.",
   "errors": {
@@ -262,6 +268,8 @@ status: 200
 ```
 - Email is invalid
 ```
+Content-Type: application/json 
+status: 422
 {
   "message": "The given data was invalid.",
   "errors": {
@@ -273,6 +281,8 @@ status: 200
 ```
 - Password is of insufficient length
 ```
+Content-Type: application/json 
+status: 422
 {
   "message": "The given data was invalid.",
   "errors": {
@@ -284,18 +294,23 @@ status: 200
 ```
 
 ## Logout
-- **Description:** Invalidate the JWT for the current user
+- **Description:** Invalidate the JWT provided in the header
 - **Verb:** `GET` 
 - **Endpoint:** `/api/logout` 
 - **Controller**: `AuthController`
+- **Minimum Role**: General User
+
 **Request Header:**
 
-**Minimum Role**: General User
+```
+  -H 'Accept: application/json'
+  -H 'Authorization: Bearer eyJ0eX(...).eyJpc3M(...).9ZVcDHGyF(...)' 
+```
 
 **Request Header:** 
 
 ```
-Content-Type: application/json \
+Content-Type: application/json
 Authorization: Bearer eyJ0eXAiO...
 ```
 
@@ -304,32 +319,40 @@ Authorization: Bearer eyJ0eXAiO...
 None
 
 **Request Output**
-`Content-Type:` `application/json` \
-`status:` `201`
+
 ```
+Content-Type: application/json 
+status: 200
 {
   "message": "Successfully logged out"
 }
 ```
-### Error Response
-#### description
+
+**Error Response(s)**
+
+- No token provided or expired token provided
 ```
+Content-Type: application/json 
+status: 401
 {
   "error": "Unauthenticated."
 }
 ```
------
+
 ## Get Current User
 
-description
+- **Description:** Use the token in the header to get the current user information
+- **Verb:** `GET` 
+- **Endpoint:** `/api/me` 
+- **Controller**: `AuthController`
+- **Minimum Role**: General User
 
-`GET` `/api/` 
+**Request Header:**
 
-**Controller**: name \
 **Authorization**: General User
 
 ### Input
-`Content-Type:` `application/json` \
+`Content-Type:` `application/json` 
 `Authorization:` `Bearer eyJ0eXAiO...`
 ```
 {
