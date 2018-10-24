@@ -52,6 +52,7 @@ For protected routes, you must specify your API Token (a JWT which can be genera
 - **Verb:** `POST` 
 - **Endpoint:** `/api/login`
 - **Controller**: `AuthController`
+
 **Request Header:**
 
 `Content-Type: application/json`
