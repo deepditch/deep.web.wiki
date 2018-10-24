@@ -817,7 +817,7 @@ status: 200
   images: [
     {
       "url": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
-      "types": ["D01", "D40", ...],
+      "damage_types": ["D01", "D40", ...],
       "created_at": {
         "date": "2018-10-01 01:32:00.000000",
         "timezone_type": 3,
