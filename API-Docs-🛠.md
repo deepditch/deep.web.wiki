@@ -100,7 +100,7 @@ status: 200
   "access_token": "eyJ0eX..."
 }
 ```
-**Error Response(s): ** 
+**Error Response(s):** 
 
 - Incorrect credentials
 ```
