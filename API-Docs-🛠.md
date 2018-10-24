@@ -120,6 +120,7 @@ status: 401
   - [Verify a Road Damage Report](#verify-a-road-damage-report)
   - [Set Status on a Road Damage Report](#set-status-on-a-road-damage-report)
 ### API Keys
+  - [Get API Tokens](#get-api-tokens)
   - [Generate an API Token](#generate-an-api-token)
   - [Expire an API Token](#expire-an-api-token)
 ### Machine Learning Models
@@ -1069,6 +1070,132 @@ status: 422
   }
 }
 ```
+## Verify a Road Damage Report
+- **Description:** A user can verify an damage report. This marks a damage report as human verified and thus the subsequent image can be used for continuous training of the model
+- **Verb:** `POST` 
+- **Endpoint:** `/api/road-damage/report/verify`
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
+
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
+```
+{
+  report_id: (required, integer)
+}
+```
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  "id": 2,
+  "user_id": 3,
+  "damage_id": 1,
+  "type": "D00",
+  "verified": "true",
+  "confidence": 0.670134,
+  "latitude": 42.357231,
+  "longitude": -83.066519,
+  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+  "created_at": { ... },
+  "updated_at": { ... },
+}
+```
+
+**Error Response(s)**
+- Road damage report doesn't exist
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "Report does not exist.",
+}
+
+```
+- Invalid ID (wrong type, i.e. string given)
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "report_id": [
+      "The provided report ID must be an integer."
+    ]
+  }
+}
+```
+
+## Set Status on Road Damage Report
+## Verify a Road Damage Report
+- **Description:** A user can verify an damage report. This marks a damage report as human verified and thus the subsequent image can be used for continuous training of the model
+- **Verb:** `POST` 
+- **Endpoint:** `/api/road-damage/report/verify`
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
+
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
+```
+{
+  report_id: (required, integer)
+}
+```
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  "id": 2,
+  "user_id": 3,
+  "damage_id": 1,
+  "type": "D00",
+  "verified": "true",
+  "confidence": 0.670134,
+  "latitude": 42.357231,
+  "longitude": -83.066519,
+  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
+  "created_at": { ... },
+  "updated_at": { ... },
+}
+```
+
+**Error Response(s)**
+- Road damage report doesn't exist
+```
+Content-Type: application/json 
+status: 404
+{
+  "message": "Report does not exist.",
+}
+
+```
+- Invalid ID (wrong type, i.e. string given)
+```
+Content-Type: application/json 
+status: 422
+{
+  "message": "The given data was invalid.",
+  "errors": {
+    "report_id": [
+      "The provided report ID must be an integer."
+    ]
+  }
+}
+```
 
 ## Generate an API Token
 - **Description:** An organization’s administrator will be able to generate unique and persistent API tokens. These tokens will be required for external software clients to access the API.
@@ -1158,6 +1285,7 @@ status: 422
   }
 }
 ```
+
 ## Get API Tokens
 - **Description:** Get the list of API token IDs and names. The token itself is not provided. 
 - **Verb:** `POST` 
@@ -1203,176 +1331,80 @@ status: 404
 {
   "message": "No API tokens found"
 }
-
-```
-## Verify a Road Damage Report
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
-}
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
-
-}
-```
-### Error Response
-#### description
-```
-{
-
-}
-```
------
-## Set Status on Road Damage Report
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
-}
-```
-
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
-
-}
-```
-### Error Response
-#### description
-```
-{
-
-}
-```
------
 ## Upload a New Machine Learning Model
+- **Description:** Upload a machine learning model
+- **Verb:** `POST` 
+- **Endpoint:** `/api/machine-learning/upload-model`
+- **Controller**: `MachineLearningController`
+- **Minimum Role**: Model Training Application
 
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Header:**
 ```
-{
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
+**Request Input**
+NOTE: unlike other endpoints, this expects  image data and thus form-data must be passed:
+
+```
+Content-Type: multipart/form-data; name="mlmodel";
+--MultipartBoundry
+Content-Disposition: form-data; name="mlmodel"; filename="latest.mlmodel"
+Content-Type: application/octet-stream
+{model content}
+--MultipartBoundry
+```
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  url: “http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
+**Error Response(s)**
 
-}
-```
-### Error Response
-#### description
-```
-{
-
-}
-```
------
 ## Get Latest Machine Learning Model
+- **Description:** Get the latest machine learning model (.mlmodel file)
+- **Verb:** `GET` 
+- **Endpoint:** `/api/machine-learning/latest-model`
+- **Controller**: `MachineLearningController`
+- **Minimum Role**: General User
 
-description
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
+}
 
+```
+
+**Response Output**
+```
+Content-Type: application/json
+status: 200
+{
+  url: “http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Error Response(s)**
+
+- No model available
 ```
+Content-Type: application/json 
+status: 404
 {
-
-}
-```
-### Error Response
-#### description
-```
-{
-
-}
-```
------
-
-
-## Template
-
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
-```
-{
-
-}
-```
-
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
-```
-{
-
-}
-```
-### Error Response
-#### description
-```
-{
-
+  "message": "No machine learning models found"
 }
 ```
