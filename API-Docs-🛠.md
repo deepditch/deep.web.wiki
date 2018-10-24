@@ -97,7 +97,9 @@ status: 403
 }
 ```
 
-## Table of Contents
+***
+
+# Table of Contents
 ### Authorization
   - [Login](#login)
   - [Register](#register)
@@ -123,7 +125,8 @@ status: 403
   - [Upload a Machine Learning Model](#upload-a-machine-learning-model)
   - [Get Latest Machine Learning Model](#get-latest-machine-learning-model)
 
------
+***
+
 # Authorization
 
 ## Login
