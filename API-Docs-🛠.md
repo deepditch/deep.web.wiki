@@ -4,6 +4,8 @@ This documentation is for outlining the API endpoints that may be called on an a
 
 ## Notes
 
+This is an HTTP REST API. The requests are made via HTTP.
+
 ### JSON Input
 The application expects JSON input and thus the following header must be set:
 
@@ -11,11 +13,84 @@ The application expects JSON input and thus the following header must be set:
   -H 'Accept: application/json'
 ```
 
+### JSON Output
+The application will return a JSON output in all cases.
+
 ### Authorization header
 For protected routes, you must specify your API Token (a JWT which can be generated from within the deep.ditch web application) in the header of your request:
 
 ```
   -H 'Authorization: Bearer eyJ0eX(...).eyJpc3M(...).9ZVcDHGyF(...)' 
+```
+
+### Endpoint Documentation Format
+
+## Name of Endpoint
+- **Description:** Describes what the endpoint is to be used for
+- **Verb:** The HTTP verb to be used for the request (i.e. GET, POST, etc)
+- **Endpoint:** All API endpoints are prefixed with '/api/' and followed by a unique name, i.e. '/api/login'
+- **Controller**: The controller within our codebase that would handle this request
+**Request Header:**
+States the parameters that must be set in the header for this HTTP request
+**Minimum Role**: 
+Any valid JWT for the deep.ditch web application will have an associated role: 
+General User
+Organization Administrator
+Model Training Application
+
+An Organization Administrator is a special role which may perform all of the actions a General User can.
+Any API Token generated in the deep.ditch web application has the role of "Organization Administrator".
+
+A Model Training Application role only allows specific actions, and cannot perform all of the actions that a general user can.
+
+**Request Header:** 
+
+The `Content-Type` header is always required:
+
+```
+Content-Type: application/json 
+```
+
+If the API Endpoint requires authorization, an authorization token must be set as well:
+
+```
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input** 
+
+Must be provided as JSON input
+
+In this document, we will specify what input types are being expected and what input types may be required or optional. For example:
+
+```
+{
+  "name": string, required
+  "email": string, required
+  "password": string, required
+  "organization": string, optional
+}
+```
+
+**Request Response**
+
+The JSON output of a successful request as well as the HTTP status code that you should expect:
+```
+Content-Type: application/json \
+status: 200
+{
+  "message": "Successfully logged out"
+}
+```
+
+**Error Response(s)**
+- Description of possible response
+```
+Content-Type: application/json \
+status: 403
+{
+  "error": "Unauthenticated."
+}
 ```
 
 ## Table of Contents
@@ -47,7 +122,7 @@ For protected routes, you must specify your API Token (a JWT which can be genera
 -----
 # Authorization
 
-### Login
+## Login
 - **Description:** A user can login 
 - **Verb:** `POST` 
 - **Endpoint:** `/api/login`
@@ -109,9 +184,7 @@ status: 200
 }
 ```
 
------
-
-### Register
+## Register
 - **Description:** Register a user to use the application 
 - **Verb:** `POST` 
 - **Endpoint:** `/api/register` 
@@ -203,22 +276,27 @@ status: 200
 }
 ```
 
------
-
 ## Logout
+- **Description:** Invalidate the JWT for the current user
+- **Verb:** `GET` 
+- **Endpoint:** `/api/logout` 
+- **Controller**: `AuthController`
+**Request Header:**
 
-Invalidate the JWT for the current user
+**Minimum Role**: General User
 
-`GET` `/api/logout` 
+**Request Header:** 
 
-**Controller**: name \
-**Authorization**: General User
+```
+Content-Type: application/json \
+Authorization: Bearer eyJ0eXAiO...
+```
 
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input** 
 
-### Response
+None
+
+**Request Output**
 `Content-Type:` `application/json` \
 `status:` `201`
 ```
