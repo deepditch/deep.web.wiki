@@ -109,9 +109,9 @@ status: 200
 }
 ```
 
-***
+-----
 
-## Register
+### Register
 - **Description:** Register a user to use the application 
 - **Verb:** `POST` 
 - **Endpoint:** `/api/register` 
@@ -204,6 +204,7 @@ status: 200
 ```
 
 -----
+
 ## Logout
 
 Invalidate the JWT for the current user
