@@ -402,16 +402,8 @@ status: 200
       "name": "Administrator",
       "email": "admin@admin.com",
       "role": "admin",
-      "created_at": {
-        "date": "2018-09-28 00:15:27.000000",
-        "timezone_type": 3,
-        "timezone": "UTC"
-      },
-      "updated_at": {
-        "date": "2018-09-28 00:15:27.000000",
-        "timezone_type": 3,
-        "timezone": "UTC"
-      },
+      "created_at": { ... },
+      "updated_at": { ... },
       "organization": {
         "id": 1,
         "name": "Default Organization",
@@ -419,16 +411,8 @@ status: 200
         "city": "Detroit",
         "state": "Michigan",
         "zip": 48202,
-        "created_at": {
-          "date": "2018-09-28 00:15:27.000000",
-          "timezone_type": 3,
-          "timezone": "UTC"
-        },
-        "updated_at": {
-          "date": "2018-09-28 00:15:27.000000",
-          "timezone_type": 3,
-          "timezone": "UTC"
-        }
+        "created_at": { ... },
+        "updated_at": { ... }
       }
     },
       ...
@@ -438,16 +422,8 @@ status: 200
       "name": "Docs",
       "email": "docs@deep.ditch",
       "role": "admin",
-      "created_at": {
-        "date": "2018-10-20 17:50:37.000000",
-        "timezone_type": 3,
-        "timezone": "UTC"
-      },
-      "updated_at": {
-        "date": "2018-10-20 17:50:37.000000",
-        "timezone_type": 3,
-        "timezone": "UTC"
-      },
+      "created_at": { ... },
+      "updated_at": { ... },
       "organization": {
         "id": 1,
         "name": "Default Organization",
@@ -455,16 +431,8 @@ status: 200
         "city": "Detroit",
         "state": "Michigan",
         "zip": 48202,
-        "created_at": {
-          "date": "2018-09-28 00:15:27.000000",
-          "timezone_type": 3,
-          "timezone": "UTC"
-        },
-        "updated_at": {
-          "date": "2018-09-28 00:15:27.000000",
-          "timezone_type": 3,
-          "timezone": "UTC"
-        }
+        "created_at": { ... },
+        "updated_at": { ... }
       }
     }
   ]
@@ -489,74 +457,170 @@ status: 401
 }
 ```
 
-## Invite a User to Organization
+## Get Pending Invitations
+- **Description:** Get the pending invitations associated with your organization
+- **Verb:** `GET` 
+- **Endpoint:** `/api/user/invite` 
+- **Controller**: `UserController`
+- **Minimum Role**: Organization Administrator
 
-description
+**Request Header:**
 
-`GET` `/api/` 
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
 
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Request Input**
 ```
 {
-
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Response Output**
+A list of pending invitations
 ```
+Content-Type: application/json
+status: 200
 {
-
+  "pending_invitations": [
+    {
+      "id": 6,
+      "email": "invit@ation.com",
+      "created_at": { ... },
+      "updated_at": { ... },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      }
+    },
+    {
+	    ...
+    },
+    {
+      "id": 9,
+      "email": "me@hassanb.com",
+      "created_at": { ... },
+      "updated_at": { ... },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      }
+    }
+  ]
 }
 ```
-### Error Response
-#### description
+
+**Error Response(s)**
+
+## Invite a User
+- **Description:** Send an email invitation to an email address inviting the email addresses owner to register to the system and be joined to the organization
+- **Verb:** `POST` 
+- **Endpoint:** `/api/user/invite/new` 
+- **Controller**: `UserController`
+- **Minimum Role**: Organization Administrator
+
+**Request Header:**
+
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
 ```
 {
-
+  email: string, required, email of user to invite
 }
 ```
------
-## Get Pending User Invitations
 
-description
-
-`GET` `/api/` 
-
-**Controller**: name \
-**Authorization**: General User
-
-### Input
-`Content-Type:` `application/json` \
-`Authorization:` `Bearer eyJ0eXAiO...`
+**Response Output**
+A list of pending invitations including the new one
 ```
+Content-Type: application/json
+status: 200
 {
-
+  "pending_invitations": [
+    {
+      "id": 6,
+      "email": "invit@ation.com",
+      "created_at": { ... },
+      "updated_at": { ... },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      }
+    },
+    {
+	    ...
+    },
+    {
+      "id": 9,
+      "email": "me@hassanb.com",
+      "created_at": { ... },
+      "updated_at": { ... },
+      "organization": {
+        "id": 1,
+        "name": "Default Organization",
+        "address": "123 Woodward Ave",
+        "city": "Detroit",
+        "state": "Michigan",
+        "zip": 48202,
+        "created_at": { ... },
+        "updated_at": { ... }
+      }
+    }
+  ]
 }
 ```
 
-### Response
-`Content-Type:` `application/json` \
-`status:` `201`
+**Error Response(s)**
+- User already invited
 ```
+Content-Type: application/json 
+status: 422
 {
-
+  "message": "The given data was invalid.",
+  "errors": {
+    "email": [
+      "The email has already been taken."
+    ]
+  }
 }
+
 ```
-### Error Response
-#### description
+- Invalid email
 ```
+Content-Type: application/json 
+status: 422
 {
-
+  "message": "The given data was invalid.",
+  "errors": {
+    "email": [
+      "The email must be a valid email address."
+    ]
+  }
 }
-```
------
+
+
 ## Revoke a User Invitation
 
 description
