@@ -14,7 +14,7 @@ The application expects JSON input and thus the following header must be set:
 ```
 
 ### JSON Output
-The application will return a JSON output in all cases.
+The application will return a JSON response in all cases.
 
 ### Authorization header
 For protected routes, you must specify your API Token (a JWT which can be generated from within the deep.ditch web application) in the header of your request:
