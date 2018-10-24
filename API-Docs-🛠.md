@@ -30,9 +30,13 @@ For protected routes, you must specify your API Token (a JWT which can be genera
 - **Verb:** The HTTP verb to be used for the request (i.e. GET, POST, etc)
 - **Endpoint:** All API endpoints are prefixed with '/api/' and followed by a unique name, i.e. '/api/login'
 - **Controller**: The controller within our codebase that would handle this request
+
 **Request Header:**
+
 States the parameters that must be set in the header for this HTTP request
+
 **Minimum Role**: 
+
 Any valid JWT for the deep.ditch web application will have an associated role: 
 General User
 Organization Administrator
