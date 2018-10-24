@@ -1371,7 +1371,7 @@ status: 200
 **Error Response(s)**
 
 ## Get Latest Machine Learning Model
-- **Description:** Get the latest machine learning model (.mlmodel file)
+- **Description:** Get the latest machine learning model (.mlmodel file). Filename changes indicate model updates. 
 - **Verb:** `GET` 
 - **Endpoint:** `/api/machine-learning/latest-model`
 - **Controller**: `MachineLearningController`
@@ -1387,7 +1387,6 @@ Authorization: Bearer eyJ0eXAiO...
 ```
 {
 }
-
 ```
 
 **Response Output**
@@ -1395,7 +1394,7 @@ Authorization: Bearer eyJ0eXAiO...
 Content-Type: application/json
 status: 200
 {
-  url: “http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel
+  url: "http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel"
 }
 ```
 
