@@ -25,7 +25,7 @@ For protected routes, you must specify your API Token (a JWT which can be genera
 
 ### Endpoint Documentation Format
 
-## Name of Endpoint
+**Name of Endpoint**
 - **Description:** Describes what the endpoint is to be used for
 - **Verb:** The HTTP verb to be used for the request (i.e. GET, POST, etc)
 - **Endpoint:** All API endpoints are prefixed with '/api/' and followed by a unique name, i.e. '/api/login'
