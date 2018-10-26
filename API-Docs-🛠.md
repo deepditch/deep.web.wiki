@@ -936,6 +936,7 @@ Authorization: Bearer eyJ0eXAiO...
 ```
 
 **Request Input**
+```
 {
   "location": {
     "latitude": 42.357276,
@@ -969,39 +970,202 @@ Authorization: Bearer eyJ0eXAiO...
 Content-Type: application/json
 status: 200
 {
-  "id": 1,
-  "user_id": 4,
-  "position": {
-    "latitude": 43.7586,
-    "longitude": 37.2246,
-    "direction": "NE",
-    "street_name": "Anthony Wayne (Northbound)"
-  },
-  "type": "D01",
-  "verified": false,
-  "label": "wont-fix",
-  "false_positive": false,
-  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
-  "reports": {
-    "reports": [
-      {
-        "id": 2,
-        "user_id": 3,
-        "damage_id": 1,
-        "type": "D01",
-        "verified": "true",
-        "confidence": 0.7,
-        "latitude": 43.7586,
-        "longitude": 37.2246,
-        "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
-        "created_at": { ... },
-        "updated_at": { ... },
+  "data": [
+    {
+      "id": 1,
+      "user_id": 12,
+      "position": {
+        "latitude": 42.357276,
+        "longitude": -83.066493,
+        "direction": "NE",
+        "streetname": "TODO"
       },
-      ...
-    ]
-  },
-  "created_at": { ... },
-  "updated_at": { ... }
+      "type": "D01",
+      "verified": false,
+      "label": "pending-repair",
+      "false_positive": false,
+      "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+      "reports": [
+        {
+          "id": 1,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd34e35b0d795.09157709.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 2,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.6,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd34e35b0d795.09157709.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 4,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd34e35b0d795.09157709.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 6,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.35727693,
+          "longitude": -83.06649312,
+          "image": "http://localhost/storage//storage/damage_5bd35135a9a716.02161672.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 7,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.6,
+          "latitude": 42.35727693,
+          "longitude": -83.06649312,
+          "image": "http://localhost/storage//storage/damage_5bd35135a9a716.02161672.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 9,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.35727693,
+          "longitude": -83.06649312,
+          "image": "http://localhost/storage//storage/damage_5bd35135a9a716.02161672.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 10,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 11,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.6,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 13,
+          "user_id": 12,
+          "roaddamage_id": 1,
+          "type": "D01",
+          "verified": "unverified",
+          "confidence": 0.7,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        }
+      ],
+      "created_at": "{...}",
+      "updated_at": "{...}"
+    },
+    {
+      "id": 2,
+      "user_id": 12,
+      "position": {
+        "latitude": 42.357276,
+        "longitude": -83.066493,
+        "direction": "NE",
+        "streetname": "TODO"
+      },
+      "type": "D11",
+      "verified": false,
+      "label": "pending-repair",
+      "false_positive": false,
+      "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+      "reports": [
+        {
+          "id": 3,
+          "user_id": 12,
+          "roaddamage_id": 2,
+          "type": "D11",
+          "verified": "unverified",
+          "confidence": 0.3,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd34e35b0d795.09157709.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 8,
+          "user_id": 12,
+          "roaddamage_id": 2,
+          "type": "D11",
+          "verified": "unverified",
+          "confidence": 0.3,
+          "latitude": 42.35727693,
+          "longitude": -83.06649312,
+          "image": "http://localhost/storage//storage/damage_5bd35135a9a716.02161672.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        },
+        {
+          "id": 12,
+          "user_id": 12,
+          "roaddamage_id": 2,
+          "type": "D11",
+          "verified": "unverified",
+          "confidence": 0.3,
+          "latitude": 42.357276,
+          "longitude": -83.066493,
+          "image": "http://localhost/storage//storage/damage_5bd3530997b2c8.98353437.jpeg",
+          "created_at": "{...}",
+          "updated_at": "{...}"
+        }
+      ],
+      "created_at": "{...}",
+      "updated_at": "{...}"
+    }
+  ]
 }
 ```
 
