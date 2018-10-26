@@ -117,8 +117,7 @@ status: 401
   - [Get Verified Damage Images](#get-verified-damage-images)
   - [Get A Road Damage](#get-a-road-damage)
   - [Report Road Damage](#report-road-damage)
-  - [Verify a Road Damage Report](#verify-a-road-damage-report)
-  - [Set Status on a Road Damage Report](#set-status-on-road-damage-report)
+  - [Change Verification or Status Label of Road Damage Report](#change-verification-or-status-label-of-report)
 ### API Keys
   - [Get API Tokens](#get-api-tokens)
   - [Generate an API Token](#generate-an-api-token)
@@ -1235,10 +1234,10 @@ status: 422
   }
 }
 ```
-## Verify a Road Damage Report
-- **Description:** A user can verify an damage report. This marks a damage report as human verified and thus the subsequent image can be used for continuous training of the model
+## Change Verification or Status Label of Report
+- **Description:** A user can verify a damage report or change its status label. Marking a damage report as human verified results in the subsequent image being used for continuous training of the model. Marking a damage reports status label simply updates the current status of the road damage instance in terms of its fix status.
 - **Verb:** `POST` 
-- **Endpoint:** `/api/road-damage/report/verify`
+- **Endpoint:** `/api/road-damage/report/{id (report ID)/edit`
 - **Controller**: `RoadDamageController`
 - **Minimum Role**: General User
 
@@ -1251,71 +1250,8 @@ Authorization: Bearer eyJ0eXAiO...
 **Request Input**
 ```
 {
-  report_id: (required, integer)
-}
-```
-
-**Response Output**
-```
-Content-Type: application/json
-status: 200
-{
-  "id": 2,
-  "user_id": 3,
-  "damage_id": 1,
-  "type": "D00",
-  "verified": "true",
-  "confidence": 0.670134,
-  "latitude": 42.357231,
-  "longitude": -83.066519,
-  "image": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
-  "created_at": { ... },
-  "updated_at": { ... },
-}
-```
-
-**Error Response(s)**
-- Road damage report doesn't exist
-```
-Content-Type: application/json 
-status: 404
-{
-  "message": "Report does not exist.",
-}
-
-```
-- Invalid ID (wrong type, i.e. string given)
-```
-Content-Type: application/json 
-status: 422
-{
-  "message": "The given data was invalid.",
-  "errors": {
-    "report_id": [
-      "The provided report ID must be an integer."
-    ]
-  }
-}
-```
-
-## Set Status on Road Damage Report
-## Verify a Road Damage Report
-- **Description:** A user can verify an damage report. This marks a damage report as human verified and thus the subsequent image can be used for continuous training of the model
-- **Verb:** `POST` 
-- **Endpoint:** `/api/road-damage/report/verify`
-- **Controller**: `RoadDamageController`
-- **Minimum Role**: General User
-
-**Request Header:**
-```
-Content-Type: application/json
-Authorization: Bearer eyJ0eXAiO...
-```
-
-**Request Input**
-```
-{
-  report_id: (required, integer)
+  verified: (optional, string, <verified,unverified,false-positive>)
+  status: (optional, string, <pending-repair,repairing,done,wont-do>)
 }
 ```
 
