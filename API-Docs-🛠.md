@@ -117,7 +117,8 @@ status: 401
   - [Get Verified Damage Images](#get-verified-damage-images)
   - [Get A Road Damage](#get-a-road-damage)
   - [Report Road Damage](#report-road-damage)
-  - [Change Verification or Status Label of Road Damage Report](#change-verification-or-status-label-of-report)
+  - [Change Verification of Road Damage Report](#change-verification-of-report)
+  - [Change Status Label of Road Damage](#change-status-of-road-damage)
 ### API Keys
   - [Get API Tokens](#get-api-tokens)
   - [Generate an API Token](#generate-an-api-token)
@@ -1234,8 +1235,8 @@ status: 422
   }
 }
 ```
-## Change Verification or Status Label of Report
-- **Description:** A user can verify a damage report or change its status label. Marking a damage report as human verified results in the subsequent image being used for continuous training of the model. Marking a damage reports status label simply updates the current status of the road damage instance in terms of its fix status.
+## Change Verification of Road Damage Report
+- **Description:** A user can verify a damage report. Marking a damage report as human verified results in the subsequent image being used for continuous training of the model. Marking a damage reports status label simply updates the current status of the road damage instance in terms of its fix status.
 - **Verb:** `POST` 
 - **Endpoint:** `/api/road-damage/report/{id (report ID)/edit`
 - **Controller**: `RoadDamageController`
@@ -1250,8 +1251,7 @@ Authorization: Bearer eyJ0eXAiO...
 **Request Input**
 ```
 {
-  verified: (optional, string, <verified,unverified,false-positive>)
-  status: (optional, string, <pending-repair,repairing,done,wont-do>)
+  verified: (required, string <verified,unverified,false-positive>)
 }
 ```
 
@@ -1297,6 +1297,32 @@ status: 422
   }
 }
 ```
+
+## Change Status Label of Road Damage
+- **Description:** Marking a damage reports status label simply updates the current status of the road damage instance in terms of its fix status.
+- **Verb:** `POST` 
+- **Endpoint:** `/api/road-damage/{id (road damage ID)/edit`
+- **Controller**: `RoadDamageController`
+- **Minimum Role**: General User
+
+**Request Header:**
+```
+Content-Type: application/json
+Authorization: Bearer eyJ0eXAiO...
+```
+
+**Request Input**
+```
+{
+  status: (required, string <pending-repair,repairing,done,wont-do>)
+}
+```
+
+**Response Output**
+See [Get A Road Damage](#get-a-road-damage)
+
+**Error Response(s)**
+See [Get A Road Damage](#get-a-road-damage)
 
 ## Generate an API Token
 - **Description:** An organization’s administrator will be able to generate unique and persistent API tokens. These tokens will be required for external software clients to access the API.
