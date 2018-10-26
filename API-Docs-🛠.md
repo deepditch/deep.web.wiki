@@ -936,30 +936,31 @@ Authorization: Bearer eyJ0eXAiO...
 ```
 
 **Request Input**
-NOTE: unlike all other endpoints, this expects  image data and thus form-data must be passed:
-```
-Content-Type: multipart/form-data;
---MultipartBoundry
-Content-Disposition: form-data; name="image"; filename="name.jpg"
-Content-Type: image/jpeg
-*rawimagedata*
---MultipartBoundry
-Content-Disposition: form-data;
-Content-Type: application/json
-
 {
-  location: { 
-    latitude: 43.7586, (required, double) 
-    longitude: 37.2246  (required, double)
+  "location": {
+    "latitude": 42.357276,
+    "longitude": -83.066493
   },
-  direction: "NE", (required, string, One of <"N", "NE", "E", "SE", "S", "SW", "W", "NW">)
-  damages: [
+  "direction": "NE", (required, string, One of <"N", "NE", "E", "SE", "S", "SW", "W", "NW">))
+  "damages": [
     {
-      "type": "D01", (required, string, one of <'D00','D01','D10','D11','D20','D40','D43','D44'>)
-      "confidence": .7 (required, float[0-1])
+      "type": "D01",  (required, string, one of <'D00','D01','D10','D11','D20','D40','D43','D44'>)
+      "confidence": 0.7 (required, float[0-1])
     },
-    ...
-  ]
+    {
+      "type": "D01",
+      "confidence": 0.6
+    },
+    {
+      "type": "D11",
+      "confidence": 0.3
+    },
+    {
+      "type": "D01",
+      "confidence": 0.7
+    }
+  ],
+  "image" : "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsICAgICAsICAsQCwkLEBMOCwsOExYS..." (an image base64_encoded, can be jpg, png, gif)
 }
 ```
 
@@ -970,7 +971,6 @@ status: 200
 {
   "id": 1,
   "user_id": 4,
-  "organization": { ... },
   "position": {
     "latitude": 43.7586,
     "longitude": 37.2246,
