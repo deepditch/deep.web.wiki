@@ -790,7 +790,7 @@ status: 404
 ## Get Verified Damage Images
 - **Description:** Returns damage images that have been verified after a specified date. A damage image is verified if its associated report has been marked verified by a user.
  **Verb:** `GET` 
-- **Endpoint:** `/api/road-damage/verified` 
+- **Endpoint:** `/api/road-damage/verified-images` 
 - **Controller**: `RoadDamageController`
 - **Minimum Role**: Model Training Application
 
@@ -804,7 +804,7 @@ Authorization: Bearer eyJ0eXAiO...
 **Request Input**
 ```
 { 
-  after: (required, unix integer timestamp)
+  after: (required, string i.e. "2018-01-01")
 }
 ```
 
@@ -812,21 +812,12 @@ Authorization: Bearer eyJ0eXAiO...
 ```
 Content-Type: application/json
 status: 200
-
-{
-  images: [
-    {
-      "url": "http://localhost/storage/roaddamage/QzYfDja0NefhoXlarBXKdsRJ8i9OvjP03cDModeI.jpeg",
-      "damage_types": ["D01", "D40", ...],
-      "created_at": {
-        "date": "2018-10-01 01:32:00.000000",
-        "timezone_type": 3,
-        "timezone": "UTC"
-      },
-    },
-    ...
-  ]
-}  
+[
+  {
+    "type": "D11",
+    "url": "http://localhost:8000/storage/damage_5bd4b945c10d32.01532707.jpeg"
+  },
+] 
 ```
 
 **Error Response(s)**
@@ -1476,13 +1467,15 @@ Authorization: Bearer eyJ0eXAiO...
 **Request Input**
 NOTE: unlike other endpoints, this expects  image data and thus form-data must be passed:
 
+**Sample curl request**
+
 ```
-Content-Type: multipart/form-data; name="mlmodel";
---MultipartBoundry
-Content-Disposition: form-data; name="mlmodel"; filename="latest.mlmodel"
-Content-Type: application/octet-stream
-{model content}
---MultipartBoundry
+curl -X POST 
+http://127.0.0.1:8000/api/machine-learning/upload-model 
+-H 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.**' 
+-H 'content-type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW' 
+-H 'x-requested-with: XMLHttpRequest' 
+-F model=@/Users/hassanbazzi/Downloads/RoadDamageModel.mlmodel
 ```
 
 **Response Output**
@@ -1490,7 +1483,21 @@ Content-Type: application/octet-stream
 Content-Type: application/json
 status: 200
 {
-  url: “http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel
+    "data": {
+        "id": 10,
+        "path": "models/ofDjt3NTB1wgvnMV9L7bOtGMiSpYN3qzlR1YrZ7y.mlmodel",
+        "url": "http://127.0.0.1:8000/models/ofDjt3NTB1wgvnMV9L7bOtGMiSpYN3qzlR1YrZ7y.mlmodel",
+        "created_at": {
+            "date": "2018-11-11 23:47:48.000000",
+            "timezone_type": 3,
+            "timezone": "UTC"
+        },
+        "updated_at": {
+            "date": "2018-11-11 23:47:48.000000",
+            "timezone_type": 3,
+            "timezone": "UTC"
+        }
+    }
 }
 ```
 
@@ -1520,8 +1527,23 @@ Authorization: Bearer eyJ0eXAiO...
 Content-Type: application/json
 status: 200
 {
-  url: "http://localhost/models/2rVPLqfLGPWw89QAwe7DGvJvxQrEy9lLB7gR5SHh.mlmodel"
+    "data": {
+        "id": 10,
+        "path": "models/ofDjt3NTB1wgvnMV9L7bOtGMiSpYN3qzlR1YrZ7y.mlmodel",
+        "url": "http://127.0.0.1:8000/models/ofDjt3NTB1wgvnMV9L7bOtGMiSpYN3qzlR1YrZ7y.mlmodel",
+        "created_at": {
+            "date": "2018-11-11 23:47:48.000000",
+            "timezone_type": 3,
+            "timezone": "UTC"
+        },
+        "updated_at": {
+            "date": "2018-11-11 23:47:48.000000",
+            "timezone_type": 3,
+            "timezone": "UTC"
+        }
+    }
 }
+
 ```
 If the model file's name has changed since the previous request, this indicates that the model has been updated. Clients should store the model for reuse rather than repeatedly downloading the same model. 
 
