@@ -1506,7 +1506,7 @@ status: 200
 ## Get Latest Machine Learning Model
 - **Description:** Get the latest machine learning model (.mlmodel file). 
 - **Verb:** `GET` 
-- **Endpoint:** `/api/machine-learning/latest-model`
+- **Endpoint:** `/api/machine-learning/get-latest`
 - **Controller**: `MachineLearningController`
 - **Minimum Role**: General User
 
